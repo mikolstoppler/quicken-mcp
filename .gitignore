@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-test/
+*.mcpb
+.DS_Store
+
+# Never commit financial data
+*.quicken
+*.quicken/
+*.qdfm
+*.qif
+*.qxf
+*.data
+backups/
