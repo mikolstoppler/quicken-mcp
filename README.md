@@ -67,7 +67,7 @@ Settings → Developer → Edit Config, then add:
 ### From source
 
 ```bash
-git clone <this repo> && cd quicken-mcp && npm install && npm run build
+git clone https://github.com/mikolstoppler/quicken-mcp.git && cd quicken-mcp && npm install && npm run build
 node dist/index.js doctor --file "/path/to/My Finances.quicken"
 ```
 

@@ -4,6 +4,14 @@
   "description": "MCP server that lets Claude read and edit a Quicken for Mac data file: search, reports, recategorize, memos. Works with Quicken Cloud sync left on.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikolstoppler/quicken-mcp.git"
+  },
+  "homepage": "https://github.com/mikolstoppler/quicken-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/mikolstoppler/quicken-mcp/issues"
+  },
   "bin": {
     "quicken-mcp": "dist/index.js"
   },
