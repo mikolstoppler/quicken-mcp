@@ -195,9 +195,16 @@ Done (v0.1.0, `src/`):
   Quit/reopen when the user agrees.
 - Daily GitHub release check (once the repo URL is in package.json).
 - Tests on a made-up fixture database (`npm test`).
+- Claude Desktop extension: `manifest.json` (MCPB manifest 0.3) with settings for the file,
+  read only, allow quit and update checks. `npm run build:mcpb` stages the compiled code
+  with production dependencies only, validates the manifest and packs
+  `quicken-mcp-<version>.mcpb` (~3.8 MB). Smoke-tested unpacked: 15 tools (10 read-only),
+  reports work. Blank settings reach the server as literal `${user_config.x}` text in
+  some hosts, so those are treated as unset. Needs Node 22.13+ (Claude Desktop ships 24).
 
 Next:
-- Claude Desktop extension (`manifest.json` + `.mcpb` build) and Claude Code plugin.
-- GitHub repo, `repository` field in package.json, release workflow, CI.
+- Install the `.mcpb` in Claude Desktop by hand and check the settings dialog and file picker.
+- Claude Code plugin.
+- GitHub release workflow (attach the `.mcpb`), npm publish, CI.
 - Tags (add/remove), split editing, payee rename: each needs its own sync test.
 - Test writing while Quicken is open (expected: unsafe; currently blocked).

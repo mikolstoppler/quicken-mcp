@@ -1,0 +1,83 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/mcpb/main/dist/mcpb-manifest-v0.3.schema.json",
+  "manifest_version": "0.3",
+  "name": "quicken-mcp",
+  "display_name": "Quicken for Mac (unofficial)",
+  "version": "0.1.0",
+  "description": "Ask Claude about your Quicken for Mac data, get reports, recategorize transactions and add memos, with Quicken Cloud sync left on.",
+  "long_description": "Unofficial. Not affiliated with or supported by Quicken Inc.\n\nReads your .quicken file directly: search transactions, spending by category, cash flow by month, top payees, and read-only SQL for anything else.\n\nEdits (recategorize, bulk recategorize, memos) always show a preview first and are saved only when you approve. Quicken must be closed while an edit is saved; Claude offers to quit it the normal way and reopens it afterwards. The file is backed up before every change, every change is logged and can be undone, and Quicken's version counters and timestamps are updated so Quicken Cloud sync picks the edit up.\n\nTransfers, investment transactions and new categories stay in Quicken. Password-protected files aren't supported yet.",
+  "author": {
+    "name": "quicken-mcp contributors",
+    "url": "https://github.com/mikolstoppler/quicken-mcp"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mikolstoppler/quicken-mcp.git"
+  },
+  "homepage": "https://github.com/mikolstoppler/quicken-mcp#readme",
+  "support": "https://github.com/mikolstoppler/quicken-mcp/issues",
+  "icon": "icon.png",
+  "license": "MIT",
+  "keywords": ["quicken", "finance", "budget", "transactions", "reports"],
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/index.js", "serve"],
+      "env": {
+        "QUICKEN_FILE": "${user_config.quicken_file}",
+        "QUICKEN_MCP_READ_ONLY": "${user_config.read_only}",
+        "QUICKEN_MCP_ALLOW_QUIT": "${user_config.allow_quit}",
+        "QUICKEN_MCP_CHECK_UPDATES": "${user_config.check_updates}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "quicken_status", "description": "File, data model, sync status and whether Quicken has the file open" },
+    { "name": "list_accounts", "description": "Accounts with type and register balance" },
+    { "name": "list_categories", "description": "All categories with full paths" },
+    { "name": "list_tags", "description": "User tags" },
+    { "name": "search_transactions", "description": "Find transactions by text, payee, memo, account, category, tag, date or amount" },
+    { "name": "get_transaction", "description": "One transaction with its splits and tags" },
+    { "name": "spending_by_category", "description": "Spending (and optionally income) by category for a date range" },
+    { "name": "cash_flow_by_month", "description": "Income, expenses and net per month" },
+    { "name": "top_payees", "description": "Who you paid the most" },
+    { "name": "run_query", "description": "Read-only SQL against the Quicken database" },
+    { "name": "recategorize_transactions", "description": "Change the category of specific transactions (preview first)" },
+    { "name": "bulk_recategorize", "description": "Recategorize everything matching a search (preview first)" },
+    { "name": "set_memo", "description": "Set, append to or clear a memo (preview first)" },
+    { "name": "list_changes", "description": "Edits made by this tool" },
+    { "name": "undo_change", "description": "Undo an earlier edit" }
+  ],
+  "user_config": {
+    "quicken_file": {
+      "type": "file",
+      "title": "Quicken file",
+      "description": "Your .quicken file. Leave empty to find it automatically when there's only one on this Mac.",
+      "required": false
+    },
+    "read_only": {
+      "type": "boolean",
+      "title": "Read only",
+      "description": "Hide every editing tool. Claude can still search and report.",
+      "default": false
+    },
+    "allow_quit": {
+      "type": "boolean",
+      "title": "Allow quitting Quicken",
+      "description": "Let Claude offer to quit Quicken (normally, never force-killed) when an edit needs it closed.",
+      "default": true
+    },
+    "check_updates": {
+      "type": "boolean",
+      "title": "Check for updates",
+      "description": "Check GitHub once a day for a newer version.",
+      "default": true
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin"],
+    "runtimes": { "node": ">=22.13.0" }
+  }
+}

@@ -17,9 +17,16 @@ export interface Config {
   checkUpdates: boolean;
 }
 
+/** Reads an env var, treating an unfilled "${user_config.x}" placeholder (Desktop extension
+ *  setting left blank) the same as unset. */
+function env(name: string): string | undefined {
+  const v = process.env[name]?.trim();
+  return v && !v.startsWith("${") ? v : undefined;
+}
+
 function flag(name: string, fallback: boolean): boolean {
-  const v = process.env[name];
-  if (v === undefined || v === "") return fallback;
+  const v = env(name);
+  if (v === undefined) return fallback;
   return /^(1|true|yes|on)$/i.test(v.trim());
 }
 
@@ -30,7 +37,7 @@ function expand(p: string): string {
 export function loadConfig(argv: string[]): Config {
   const i = argv.indexOf("--file");
   const fromArg = i >= 0 ? argv[i + 1] : undefined;
-  const raw = fromArg ?? process.env.QUICKEN_FILE ?? "";
+  const raw = fromArg ?? env("QUICKEN_FILE") ?? "";
   return {
     file: raw.trim() ? expand(raw.trim()) : null,
     readOnly: argv.includes("--read-only") || flag("QUICKEN_MCP_READ_ONLY", false),

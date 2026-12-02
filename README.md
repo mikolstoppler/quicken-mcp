@@ -38,7 +38,17 @@ creating new categories stay in Quicken.
 
 ## Install
 
-Requires macOS and Node.js 22.5 or newer.
+Requires macOS. The Claude Desktop extension needs nothing else; the other ways need Node.js 22.13 or newer.
+
+### Claude Desktop (one click)
+
+1. Download `quicken-mcp-<version>.mcpb` from the [latest release](https://github.com/mikolstoppler/quicken-mcp/releases/latest).
+2. Double-click it (or drag it onto Claude Desktop's Settings → Extensions) and click **Install**.
+3. In the extension's settings, pick your `.quicken` file, or leave it empty if it's your only one.
+   You can also turn on **Read only** there.
+
+Claude Desktop runs it with its own built-in Node, so there's nothing else to install.
+To update, install the newer `.mcpb` the same way; Claude mentions it when one is out.
 
 ### Claude Code
 
@@ -46,7 +56,7 @@ Requires macOS and Node.js 22.5 or newer.
 claude mcp add quicken -e QUICKEN_FILE="$HOME/Documents/My Finances.quicken" -- npx -y quicken-mcp
 ```
 
-### Claude Desktop
+### Claude Desktop (manual config)
 
 Settings → Developer → Edit Config, then add:
 
@@ -61,8 +71,6 @@ Settings → Developer → Edit Config, then add:
   }
 }
 ```
-
-(A one-click `.mcpb` Desktop extension is planned.)
 
 ### From source
 
@@ -95,6 +103,7 @@ has the file open.
 npm install
 npm test        # builds and runs tests against a made-up database (no real data)
 npm run build
+npm run build:mcpb   # makes quicken-mcp-<version>.mcpb (Desktop extension)
 ```
 
 See [docs/PLAN.md](docs/PLAN.md) for the design notes and the Quicken Cloud sync findings.
